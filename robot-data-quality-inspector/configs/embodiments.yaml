@@ -1,0 +1,46 @@
+# Embodiment registry: single source of truth for every robot configuration.
+# Raw datasets arrive in each robot's native units. The harmonizer converts
+# everything to the standard schema defined at the bottom of this file.
+
+embodiments:
+  arm_a:
+    id: 0
+    description: "6-DoF arm + parallel gripper (lab arm, 50 Hz logger)"
+    joints: [shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3, gripper]
+    action_dim: 7
+    angle_unit: rad
+    timestamp_unit: s
+    control_hz: 50
+    joint_limits:            # native units (rad), gripper normalised 0..1
+      - [-2.9, 2.9]
+      - [-1.8, 1.8]
+      - [-2.6, 2.6]
+      - [-3.0, 3.0]
+      - [-1.9, 1.9]
+      - [-3.0, 3.0]
+      - [0.0, 1.0]
+    max_joint_velocity: 10.0  # rad/s, used for action spike detection
+
+  arm_b:
+    id: 1
+    description: "4-DoF low-cost arm + gripper (external dataset, 30 Hz logger)"
+    joints: [base, shoulder, elbow, wrist, gripper]
+    action_dim: 5
+    angle_unit: deg
+    timestamp_unit: ms
+    control_hz: 30
+    joint_limits:            # native units (deg), gripper normalised 0..1
+      - [-150.0, 150.0]
+      - [-100.0, 100.0]
+      - [-140.0, 140.0]
+      - [-110.0, 110.0]
+      - [0.0, 1.0]
+    max_joint_velocity: 10.0  # rad/s after conversion
+
+standard_schema:
+  angle_unit: rad
+  timestamp_unit: s
+  max_action_dim: 7          # smaller robots are zero-padded + masked
+  min_episode_length: 50
+  sampling_tolerance: 0.5    # a step is irregular if |dt - nominal| > 50% of nominal
+  max_irregular_fraction: 0.02

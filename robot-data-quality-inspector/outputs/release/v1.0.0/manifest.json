@@ -1,0 +1,28 @@
+{
+  "version": "v1.0.0",
+  "created_utc": "2026-12-07T16:51:44+00:00",
+  "generator_seed": 42,
+  "schema": "standard_schema v1 (rad, seconds, padded actions + mask)",
+  "episodes_released": 52,
+  "episodes_quarantined": 28,
+  "steps_released": 9036,
+  "sha256": "90c0f0dab6e5bf308b004bb8cef2bb60f6f1f22184a084ea98944a78619be06f",
+  "quality_metrics": [
+    {
+      "embodiment": "arm_a",
+      "episodes": 40,
+      "steps": 6722,
+      "completeness_pct": 99.99,
+      "timing_regularity_pct": 99.75,
+      "episode_pass_rate_pct": 67.5
+    },
+    {
+      "embodiment": "arm_b",
+      "episodes": 40,
+      "steps": 6883,
+      "completeness_pct": 99.99,
+      "timing_regularity_pct": 98.98,
+      "episode_pass_rate_pct": 62.5
+    }
+  ]
+}
